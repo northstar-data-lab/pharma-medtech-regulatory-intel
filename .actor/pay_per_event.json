@@ -1,0 +1,7 @@
+{
+  "record-extracted": {
+    "eventTitle": "Normalized Regulatory Record Extracted",
+    "eventDescription": "Charged per normalized Health Canada, UK MHRA, or Japan PMDA recall, safety alert, approval update, or enriched DPD drug dossier returned.",
+    "eventPriceUsd": 0.01
+  }
+}

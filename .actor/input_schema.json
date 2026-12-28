@@ -1,0 +1,116 @@
+{
+  "title": "Health Canada, UK MHRA & Japan PMDA Regulatory Intelligence Input",
+  "description": "Extract normalized drug & medical device recalls, safety alerts, regulatory approvals, and Health Canada Drug Product Database (DPD) dossiers across three ICH jurisdictions.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Query Mode",
+      "type": "string",
+      "description": "Choose between unified multi-country safety alerts & recalls, Health Canada DPD drug dossier lookup, or Japan PMDA regulatory approvals/safety monitoring.",
+      "enum": [
+        "safety_alerts_and_recalls",
+        "health_canada_drug_lookup",
+        "pmda_approvals_monitor"
+      ],
+      "enumTitles": [
+        "Unified Recalls & Safety Alerts (Health Canada + UK MHRA + Japan PMDA)",
+        "Health Canada Drug Product Database (DPD) Enriched Lookup",
+        "Japan PMDA Approvals & Regulatory Updates Monitor (EN + JA)"
+      ],
+      "default": "safety_alerts_and_recalls",
+      "editor": "select"
+    },
+    "jurisdictions": {
+      "title": "Jurisdictions (safety_alerts_and_recalls mode)",
+      "type": "array",
+      "description": "Select one or more jurisdictions: CA (Health Canada), UK (MHRA), JP (Japan PMDA).",
+      "default": ["CA", "UK", "JP"],
+      "prefill": ["CA", "UK", "JP"],
+      "editor": "stringList"
+    },
+    "productScope": {
+      "title": "Product Scope Filter",
+      "type": "string",
+      "description": "Filter records to medical devices, drugs/pharma, or all health products.",
+      "enum": ["all", "medical_device", "drug"],
+      "enumTitles": [
+        "All Pharma & Medical Devices",
+        "Medical Devices Only",
+        "Drugs & Biologics Only"
+      ],
+      "default": "all",
+      "editor": "select"
+    },
+    "keywords": {
+      "title": "Keywords Filter (Optional)",
+      "type": "array",
+      "description": "Case-insensitive keywords matched against titles, product names, issues, and descriptions (e.g., 'catheter', 'insulin', 'biosimilar', 'Type I').",
+      "editor": "stringList"
+    },
+    "recallClass": {
+      "title": "Health Canada Recall Class Filter (Optional)",
+      "type": "string",
+      "description": "Optionally restrict Health Canada recalls by severity class.",
+      "enum": ["all", "Type I", "Type II", "Type III"],
+      "enumTitles": [
+        "All Recall Classes",
+        "Type I (Highest Risk)",
+        "Type II (Moderate Risk)",
+        "Type III (Low Risk)"
+      ],
+      "default": "all",
+      "editor": "select"
+    },
+    "sinceDate": {
+      "title": "Published On or After Date (YYYY-MM-DD, Optional)",
+      "type": "string",
+      "description": "Only return recalls, alerts, or updates published on or after this ISO date (e.g., '2026-01-01').",
+      "editor": "textfield"
+    },
+    "includeArchived": {
+      "title": "Include Archived Health Canada Recalls",
+      "type": "boolean",
+      "description": "If false (default), excludes archived historical Health Canada notices so recent/active recalls surface first.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "brandName": {
+      "title": "Brand Name (health_canada_drug_lookup mode)",
+      "type": "string",
+      "description": "Drug brand name to search in Health Canada DPD (e.g., 'OZEMPIC', 'KEYTRUDA', 'HUMIRA').",
+      "prefill": "OZEMPIC",
+      "editor": "textfield"
+    },
+    "din": {
+      "title": "Drug Identification Number / DIN (health_canada_drug_lookup mode)",
+      "type": "string",
+      "description": "Exact 8-digit Health Canada DIN (e.g., '02471469'). Takes priority over brandName if supplied.",
+      "editor": "textfield"
+    },
+    "enrichDpdDetails": {
+      "title": "Enrich DPD Records with Active Ingredients, ATC, Status, Form & Route",
+      "type": "boolean",
+      "description": "Concurrently fetches active ingredients, WHO ATC classification, marketing status, dosage form, and route of administration for each matched drug.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "pmdaLanguages": {
+      "title": "Japan PMDA Feed Languages (JP / pmda_approvals_monitor)",
+      "type": "array",
+      "description": "Include official English ('en'), Japanese ('ja'), or both PMDA RSS feeds.",
+      "default": ["en", "ja"],
+      "prefill": ["en", "ja"],
+      "editor": "stringList"
+    },
+    "maxItems": {
+      "title": "Maximum Records to Return",
+      "type": "integer",
+      "description": "Cap output size to control Pay-Per-Event spend (0 = no cap, max 2000).",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 2000,
+      "editor": "number"
+    }
+  }
+}

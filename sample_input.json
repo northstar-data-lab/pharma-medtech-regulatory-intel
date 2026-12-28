@@ -1,0 +1,7 @@
+{
+  "mode": "safety_alerts_and_recalls",
+  "jurisdictions": ["CA", "UK", "JP"],
+  "productScope": "all",
+  "sinceDate": "2026-11-01",
+  "maxItems": 50
+}

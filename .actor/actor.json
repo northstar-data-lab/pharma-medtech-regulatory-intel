@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "pharma-medtech-regulatory-intel",
+  "title": "Health Canada, UK MHRA & Japan PMDA Pharma/MedTech API",
+  "description": "Unified MCP-ready pharma & medical device regulatory API covering Health Canada (11,900+ recalls + DPD drug database), UK MHRA (drug/device safety alerts & Field Safety Notices), and Japan PMDA (English & Japanese approvals and safety feeds).",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

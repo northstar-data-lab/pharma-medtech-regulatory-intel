@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "jurisdiction",
+          "agency",
+          "productCategory",
+          "recallClass",
+          "publishedDateIso",
+          "title",
+          "brandName",
+          "din",
+          "marketStatus",
+          "activeIngredientsText",
+          "atcCode",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "jurisdiction": { "label": "Country", "format": "text" },
+          "agency": { "label": "Agency", "format": "text" },
+          "productCategory": { "label": "Category", "format": "text" },
+          "recallClass": { "label": "Class", "format": "text" },
+          "publishedDateIso": { "label": "Date", "format": "text" },
+          "title": { "label": "Title / Alert", "format": "text" },
+          "brandName": { "label": "Brand", "format": "text" },
+          "din": { "label": "DIN", "format": "text" },
+          "marketStatus": { "label": "Status", "format": "text" },
+          "activeIngredientsText": { "label": "Active Ingredients", "format": "text" },
+          "atcCode": { "label": "ATC", "format": "text" },
+          "url": { "label": "Official Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Health Canada, UK MHRA & Japan PMDA Regulatory Output",
+  "description": "Unified JSON dataset of multi-country recalls, safety alerts, PMDA approvals, and Health Canada DPD drug dossiers.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Regulatory Records (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary & Source Health (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
